@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shillong Teer Guruji Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Arial, sans-serif;
+background:#2b2b2b;
+color:#fff;
+}
+
+.container{
+max-width:750px;
+margin:auto;
+padding:12px;
+}
+
+.profile{
+text-align:center;
+margin-bottom:10px;
+}
+
+.profile img{
+width:75px;
+height:75px;
+border-radius:50%;
+border:3px solid #ffb300;
+object-fit:cover;
+}
+
+h1{
+text-align:center;
+font-size:20px;
+margin:10px 0;
+}
+
+.row{
+display:flex;
+gap:10px;
+}
+
+.row input{
+width:50%;
+}
+
+input{
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:10px;
+border:none;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+border:none;
+font-size:16px;
+font-weight:bold;
+}
+
+.calc{background:#ffb300;}
+.chatwa{background:#1abc9c;color:#000;}
+
+.card{
+background:#1f1f1f;
+padding:15px;
+border-radius:14px;
+margin-top:15px;
+}
+
+.finalbox{
+background:#000;
+border:2px solid gold;
+padding:14px;
+border-radius:12px;
+margin:15px 0;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+font-size:13px;
+}
+
+a{color:#4aa3ff;text-decoration:none;}
+
+hr{
+border:0;
+height:1px;
+background:#444;
+margin:10px 0;
+}
+
+/* Mobile */
+@media (max-width:480px){
+.row{flex-direction:column;}
+.row input{width:100%;}
+h1{font-size:18px;}
+input,button{font-size:14px;padding:12px;}
+.finalbox{font-size:15px;}
+.profile img{width:65px;height:65px;}
+}
+
+/* Desktop */
+@media (min-width:768px){
+.container{max-width:900px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="profile">
+<img src="./R.jpg" onerror="this.style.display='none'">
+<p><b>Boss</b></p>
+</div>
+
+<h1>⚡ Shillong Teer Calculator ⚡</h1>
+
+<div class="row">
+<input type="number" id="fr" placeholder="FR Result">
+<input type="number" id="sr" placeholder="SR Result">
+</div>
+
+<input type="text" id="club" placeholder="Club Name">
+<input type="date" id="date">
+
+<button class="calc" onclick="calculate()">CALCULATE</button>
+<button class="chatwa" onclick="chatWA()">💬 CHAT ON WHATSAPP</button>
+
+<div id="result"></div>
+
+<div class="footer">
+👉 <a href="https://www.facebook.com/share/18Fwvva31d/" target="_blank">Follow me on Facebook</a><br>
+Design & Logic by <b>BOSS</b><br>
+<small>For educational use only</small>
+</div>
+
+</div>
+
+<script>
+
+const WHATSAPP_NUMBER="919862704638";
+
+function getEnding(n){return Math.abs(n)%10;}
+function getHouse(n){return Math.floor(n/10);}
+function getValue(n){return (n+5)%10;}
+
+function finalBest(a,va,b,vb){
+return[a*10+0,b*10+0,10+va];
+}
+
+function calculate(){
+
+let fr=parseInt(document.getElementById("fr").value);
+let sr=parseInt(document.getElementById("sr").value);
+let club=document.getElementById("club").value.trim();
+let dateVal=document.getElementById("date").value;
+
+if(isNaN(fr)||isNaN(sr)||!club||!dateVal){
+alert("Fill all fields");
+return;
+}
+
+let day=new Date(dateVal).getDate();
+
+let sumA=fr+sr+day;
+let targetA=getEnding(sumA);
+let valueA=getValue(targetA);
+
+let frHouse=getHouse(fr);
+let srEnd=getEnding(sr);
+
+let sumB=Math.abs(frHouse-srEnd);
+let targetB=getEnding(sumB);
+let valueB=getValue(targetB);
+
+let final3=finalBest(targetA,valueA,targetB,valueB);
+
+let out=`
+<div class="card">
+
+📅 <b>Date:</b> ${dateVal}<br>
+🏹 <b>Club:</b> ${club}
+
+<hr>
+
+<b>Calc 1:</b> Target ${targetA} | Value ${valueA}<br>
+<b>Calc 2:</b> Target ${targetB} | Value ${valueB}
+
+<div class="finalbox">
+🔥 FINAL 3 BEST GUTI<br>
+${final3.join(" , ")}
+</div>
+
+</div>
+`;
+
+document.getElementById("result").innerHTML=out;
+}
+
+function chatWA(){
+let msg="Hello Boss, I want Teer help.";
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg));
+}
+
+</script>
+
+</body>
+</html>
